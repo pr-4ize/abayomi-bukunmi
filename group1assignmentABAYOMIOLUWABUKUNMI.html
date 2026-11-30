@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COSC 107 group 1</title>
+</head>
+<body>
+
+  <!-- SEMANTIC TAGS: header, nav, main, section, article, aside, footer -->
+
+  <header id="top">
+    <h1>HTML Fundamentals</h1>
+    <p>COSC 107 group project covering lists, internal links, forms, tables, semantic tags and HTML characters.</p>
+
+    <!-- INTERNAL LINKING: each href="#id" jumps to the element with that id on this same page -->
+    <nav>
+      <h2>Contents</h2>
+      <ul>
+        <li>
+            <a href="#lists">1. Lists</a>
+        </li>
+        <li>
+            <a href="#linking">2. Internal Linking</a>
+        </li>
+        <li>
+            <a href="#forms">3. Forms</a>
+        </li>
+        <li>
+            <a href="#tables">4. Tables</a>
+        </li>
+        <li>
+            <a href="#semantic">5. Semantic Tags</a>
+        </li>
+        <li>
+            <a href="#characters">6. HTML Characters</a>
+        </li>
+        <li>
+            <a href="#media">7. Audio and video.</a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- 1.  LISTS-->
+    <section id="lists">
+      <h2>1. Ordered and Unordered Lists</h2>
+
+      <article>
+        <h3>Unordered list (ul)</h3>
+        <p>Used when the order of the items does not matter. Items show with bullets.</p>
+        <ul>
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>JavaScript</li>
+        </ul>
+
+        <h3>Ordered list (ol)</h3>
+        <p>Used when the order matters, such as steps. Items show with numbers.</p>
+        <ol>
+          <li>Open a text editor</li>
+          <li>Write the HTML code</li>
+          <li>Save the file as index.html</li>
+          <li>Open it in a browser</li>
+        </ol>
+
+        <h3>Ordered list with attributes</h3>
+        <p>The type attribute changes the marker and start changes the first number.</p>
+        <ol type="A" start="3">
+          <li>Starts from C</li>
+          <li>Continues to D</li>
+        </ol>
+
+        <h3>Nested list (a list inside a list)</h3>
+        <ul>
+          <li>Frontend
+            <ul>
+              <li>HTML</li>
+              <li>CSS</li>
+            </ul>
+          </li>
+          <li>Backend
+            <ol>
+              <li>Node.js</li>
+              <li>Databases</li>
+            </ol>
+          </li>
+        </ul>
+
+        <h3>Description list (dl)</h3>
+        <dl>
+          <dt>HTML</dt>
+          <dd>HyperText Markup Language, the structure of a web page.</dd>
+          <dt>CSS</dt>
+          <dd>Cascading Style Sheets, the styling of a web page.</dd>
+        </dl>
+      </article>
+    </section>
+
+    <hr>
+
+    <!--  2. INTERNAL LINKING -->
+    <section id="linking">
+      <h2>2. Internal Linking</h2>
+      <p>Internal linking connects one part of a page to another part of the same page.</p>
+
+      <h3>Link to a section on the same page</h3>
+      <p>Step 1: give the target an id. Step 2: link to it with # followed by the id.</p>
+      <p><a href="#forms">Jump to the Forms section</a></p>
+
+      <h3>Link to another page in the same website</h3>
+      <p><a href="about.html">Go to the About page</a> (the file about.html must exist in the same folder. The href attribute must be equal to the name of the file you wanna visit by clicking the link.)</p>
+
+      <h3>Link to a specific section on another page</h3>
+      <p><a href="about.html#team">Go to the Team section of the About page</a></p>
+
+      <h3>Back to top</h3>
+      <p><a href="#top">Back to top</a></p>
+    </section>
+
+    <hr>
+
+    <!--  3. FORMS -->
+    <section id="forms">
+      <h2>3. HTML Forms</h2>
+      <p>A form collects information from the user and sends it to a server.</p>
+
+      <form action="/submit" method="post">
+
+        <fieldset>
+          <legend>Personal Information</legend>
+
+          <p>
+            <label for="fullname">Full Name:</label>
+            <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required>
+          </p>
+
+          <p>
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+          </p>
+
+          <p>
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required>
+          </p>
+
+          <p>
+            <label for="age">Age:</label>
+            <input type="number" id="age" name="age" min="1" max="100">
+          </p>
+
+          <p>
+            <label for="dob">Date of Birth:</label>
+            <input type="date" id="dob" name="dob">
+          </p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Choices</legend>
+
+          <p>Gender (radio buttons, pick one):</p>
+          <p>
+            <input type="radio" id="male" name="gender" value="male">
+            <label for="male">Male</label>
+            <input type="radio" id="female" name="gender" value="female">
+            <label for="female">Female</label>
+          </p>
+
+          <p>Interests (checkboxes, pick many):</p>
+          <p>
+            <input type="checkbox" id="web" name="interest" value="web">
+            <label for="web">Web Development</label>
+            <input type="checkbox" id="mobile" name="interest" value="mobile">
+            <label for="mobile">Mobile Apps</label>
+            <input type="checkbox" id="ai" name="interest" value="ai">
+            <label for="ai">Artificial Intelligence</label>
+          </p>
+
+          <p>
+            <label for="level">Level:</label>
+            <select id="level" name="level">
+              <option value="100">100 Level</option>
+              <option value="200">200 Level</option>
+              <option value="300">300 Level</option>
+            </select>
+          </p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Message</legend>
+          <p>
+            <label for="message">Your Message:</label><br>
+            <textarea id="message" name="message" rows="5" cols="40" placeholder="Type your message here"></textarea>
+          </p>
+        </fieldset>
+
+        <p>
+          <input type="submit" value="Submit with input tag">
+          <button type="submit">Submit with button tag</button>
+          <input type="reset" value="Reset">
+        </p>
+
+      </form>
+    </section>
+
+    <hr>
+
+    <!--  4. TABLES -->
+    <section id="tables">
+      <h2>4. HTML Table</h2>
+      <p>A table displays data in rows and columns.</p>
+
+      <h3>Basic table</h3>
+      <table border="1">
+        <caption>Memebers of COSC Group 1 - Software Engineering Group A</caption>
+        <thead>
+          <tr>
+            <th>S/N</th>
+            <th>NAME</th>
+            <th>MATRIC NUMBER</th>
+            <th>DEPARTMENT</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Abdulsalam Lanre</td>
+            <td>25/1514</td>
+            <td>Software Engineering - Group A</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Achazie Obianuju Nicole-Mary</td>
+            <td>26/1627</td>
+            <td>Software Engineering - Group A</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Achara Chiziterem Zimuzo Ngozichukwu</td>
+            <td>26/0061</td>
+            <td>Software Engineering - Group A</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Abajingin Donnie Ayomide</td>
+            <td>26/1889</td>
+            <td>Software Engineering - Group A</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>Abidakun ayomipo jesufemi</td>
+            <td>26/0251</td>
+            <td>Software Engineering - Group A</td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>Aburimhe Goodness Onosekhoghene</td>
+            <td>26/0994</td>
+            <td>Software Engineering - Group A</td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td>Abiola Ezekiel Christian</td>
+            <td>26/0718</td>
+            <td>Software Engineering - Group A</td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td>Abdul Oluwatoyin Jedidiah Oluwasijibomi</td>
+            <td>26/0327</td>
+            <td>Software Engineering - Group A</td>
+          </tr>
+           <tr>
+            <td>9</td>
+            <td>ABAYOMI OLUWABUKUNMI</td>
+            <td>26/0650</td>
+            <td>Software Engineering - Group A</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="1">Total Members</td>
+           <td>9</td>
+          </tr>
+        </tfoot>
+      </table>
+
+      <h3>Table with colspan and rowspan</h3>
+      <table border="1">
+        <tr>
+          <th rowspan="2">Day</th>
+          <th colspan="2">Lectures</th>
+        </tr>
+        <tr>
+          <th>Morning</th>
+          <th>Afternoon</th>
+        </tr>
+        <tr>
+          <td>Monday</td>
+          <td>COSC 107</td>
+          <td>STA 111</td>
+        </tr>
+        <tr>
+          <td>Tuesday</td>
+          <td>PHY 101</td>
+          <td>Free</td>
+        </tr>
+      </table>
+    </section>
+
+    <hr>
+
+    <!--  5. SEMANTIC TAGS -->
+    <section id="semantic">
+      <h2>5. Semantic Tags</h2>
+      <p>Semantic tags describe the meaning of the content they hold, unlike div and span which tell the browser and developers nothing. They help search engines, screen readers and other developers understand the page.</p>
+
+      <table border="1">
+        <thead>
+          <tr>
+            <th>Tag</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>&lt;header&gt;</td><td>Top of a page or section: title, logo, intro</td></tr>
+          <tr><td>&lt;nav&gt;</td><td>A group of navigation links</td></tr>
+          <tr><td>&lt;main&gt;</td><td>The main content of the page (only one per page)</td></tr>
+          <tr><td>&lt;section&gt;</td><td>A themed group of related content, usually with a heading</td></tr>
+          <tr><td>&lt;article&gt;</td><td>Self-contained content that makes sense on its own, like a blog post</td></tr>
+          <tr><td>&lt;aside&gt;</td><td>Side content related to the main content</td></tr>
+          <tr><td>&lt;figure&gt; and &lt;figcaption&gt;</td><td>An image, diagram or code block with its caption</td></tr>
+          <tr><td>&lt;footer&gt;</td><td>Bottom of a page or section: copyright, contacts</td></tr>
+          <tr><td>&lt;time&gt;</td><td>A date or time that machines can read</td></tr>
+          <tr><td>&lt;mark&gt;</td><td>Highlighted text</td></tr>
+        </tbody>
+      </table>
+
+      <article>
+        <h3>Example article</h3>
+        <p>Published on <time datetime="2026-11-30">30 November 2026</time></p>
+        <p>This is a <mark>self-contained</mark> piece of content that could be shared alone.</p>
+      </article>
+
+      <figure>
+        <pre>&it;header&gt;...&lt;/header&gt;
+&lt;main&gt;...&lt;/main&gt;
+&lt;footer&gt;...&lt;/footer&gt;</pre>
+        <figcaption>Figure 1: The basic semantic layout of a page</figcaption>
+      </figure>
+    </section>
+    <hr>
+
+    <!--  6. HTML CHARACTERS -->
+    <section id="characters">
+      <h2>6. HTML Characters (Entities)</h2>
+      <p>Some characters are reserved by HTML, and others are not on the keyboard. We write them as entities. An entity starts with &amp; and ends with ; and can use a name (&amp;copy;) or a number (&amp;#169;).</p>
+
+      <table border="1">
+        <thead>
+          <tr>
+            <th>Result</th>
+            <th>Description</th>
+            <th>Entity name</th>
+            <th>Entity number</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>&lt;</td><td>Less than</td><td>&amp;lt;</td><td>&amp;#60;</td></tr>
+          <tr><td>&gt;</td><td>Greater than</td><td>&amp;gt;</td><td>&amp;#62;</td></tr>
+          <tr><td>&amp;</td><td>Ampersand</td><td>&amp;amp;</td><td>&amp;#38;</td></tr>
+          <tr><td>&quot;</td><td>Double quote</td><td>&amp;quot;</td><td>&amp;#34;</td></tr>
+          <tr><td>&copy;</td><td>Copyright</td><td>&amp;copy;</td><td>&amp;#169;</td></tr>
+          <tr><td>&reg;</td><td>Registered trademark</td><td>&amp;reg;</td><td>&amp;#174;</td></tr>
+          <tr><td>&trade;</td><td>Trademark</td><td>&amp;trade;</td><td>&amp;#8482;</td></tr>
+          <tr><td>&euro;</td><td>Euro</td><td>&amp;euro;</td><td>&amp;#8364;</td></tr>
+          <tr><td>&pound;</td><td>Pound</td><td>&amp;pound;</td><td>&amp;#163;</td></tr>
+          <tr><td>&#8358;</td><td>Naira</td><td>(none)</td><td>&amp;#8358;</td></tr>
+          <tr><td>&deg;</td><td>Degree</td><td>&amp;deg;</td><td>&amp;#176;</td></tr>
+          <tr><td>&times;</td><td>Multiplication</td><td>&amp;times;</td><td>&amp;#215;</td></tr>
+          <tr><td>&divide;</td><td>Division</td><td>&amp;divide;</td><td>&amp;#247;</td></tr>
+          <tr><td>&hearts;</td><td>Heart</td><td>&amp;hearts;</td><td>&amp;#9829;</td></tr>
+          <tr><td>&rarr;</td><td>Right arrow</td><td>&amp;rarr;</td><td>&amp;#8594;</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Other forms of representation</h3>
+      <ul>
+        <li>Entity name: &amp;copy; gives &copy;</li>
+        <li>Decimal entity number: &amp;#169; gives &#169;</li>
+        <li>Hexadecimal entity number: &amp;#xA9; gives &#xA9;</li>
+        <li>Emoji work too when the page uses UTF-8: &#128512;</li>
+      </ul>
+
+      <h3>Why show code on a page?</h3>
+      <p>To display a tag like &lt;h1&gt; as text instead of having the browser read it as a tag, write &amp;lt;h1&amp;gt;.</p>
+    </section>
+
+
+    <br><br><br>
+
+    <section id="media">
+      <h1>Enjoy our video and audio.</h1>
+
+      <br><br>
+
+      <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/3JN8aItsGqTWapuekI8vxM?utm_source=generator&si=9eb7ed5a1c674d17" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+
+      <br><br><br><br>
+
+      <video src="https://media.magnific.com/home/relaunch/media/tabs/videos/creative-suite-3D.webm" controls muted loop autoplay width="100%"></video>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 COSC 107 Group Project. All rights reserved.</p>
+    <p><a href="#top">Back to top</a></p>
+  </footer>
+
+</body>
+</html>
